@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="../static/styles/admin.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo">BANK ADMIN</div>
+        <a href="/logout" class="logout-btn">SIGN OUT</a>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Account Approvals</h1>
+            <p>Review and approve pending user registrations</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-label">PENDING</div>
+                <div class="stat-value">{{ users|length }}</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">STATUS</div>
+                <div class="stat-value">Active</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2>Pending Registrations</h2>
+            </div>
+            
+            {% if users %}
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>SSN</th>
+                            <th>Address</th>
+                            <th>Phone</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td><strong>{{ user.username }}</strong></td>
+                            <td>{{ user.first_name }} {{ user.last_name }}</td>
+                            <td>{{ user.ssn }}</td>
+                            <td>{{ user.address }}</td>
+                            <td>{{ user.phone }}</td>
+                            <td><a href="/approve/{{ user.id }}" class="approve-link">Approve</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty-message">No pending registrations</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

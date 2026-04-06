@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Banking App{% endblock %}</title>
+    <link rel="stylesheet" href="../static/styles/base.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo">BANK</div>
+        <div class="nav-links">
+            {% if 'user_id' in session %}
+                <span class="welcome-text">Welcome</span>
+                {% if session.get('is_admin') %}
+                    <a href="/admin">Admin</a>
+                {% else %}
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/my_account">My Account</a>
+                    <a href="/deposit">Deposit</a>
+                    <a href="/transfer">Transfer</a>
+                {% endif %}
+                <a href="/logout" class="logout-link">Logout</a>
+            {% else %}
+                <a href="/">Home</a>
+                <a href="/register">Register</a>
+                <a href="/login">Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
